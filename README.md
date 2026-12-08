@@ -6,6 +6,8 @@
 
 ### NASA Space Apps Challenge · Cairo 2026
 
+Play it in the browser: <https://astro-commander.vercel.app>
+
 | | |
 |---|---|
 | **Event** | NASA International Space Apps Challenge 2026, Cairo local event (13–14 November 2026) |
@@ -123,7 +125,7 @@ The first trip starts with a **Mission Control briefing**. It was rewritten for 
 - **Emergency drill.** A simulated solar storm alert starts a 30-second timer. The player must run to the shelter (an arrow and the compass guide them), get inside, wait for the drill to finish and walk out. Two failed tries move on gently.
 - **Two quick quizzes.** One on what to do when a storm warning arrives far from base, one on where the Sun events in the Mission panel come from. A wrong answer gives a hint and lets the player try again, a right answer explains why.
 - **Reward.** Finishing the tutorial for the first time gives +25 points and the **Training graduate** achievement. Quiz answers give small bonus points once.
-- **Replay any time** with the **🎓 Tutorial** button in the game or from Settings.
+- **Replay any time** with the **Tutorial** button in the game or from Settings.
 
 **Readability.** The tutorial panels are nearly opaque (about 98 % solid), use large white text on a dark gradient and a frosted-glass **background blur** behind the box. Full-screen steps dim and blur the whole game so the text is easy to read, while small hint bubbles blur only what is directly behind them so the player can still see the world.
 
@@ -172,7 +174,8 @@ Main modules inside `index.html`:
 A static web server is needed because service workers and PWA install do not work from `file://`.
 
 ```sh
-cd Hackathon-Project-VOYAGER-X--main
+git clone https://github.com/Abdulrahman314-spec/Hackathon-Project-VOYAGER-X-.git
+cd Hackathon-Project-VOYAGER-X-
 python3 -m http.server 8000
 ```
 
@@ -249,8 +252,8 @@ fetch(API + 'SEP?startDate=YYYY-MM-DD&endDate=YYYY-MM-DD', { mode: 'cors' })
 
 The challenge says static data must never be passed off as live. The game shows one of two labels everywhere the data is used:
 
-- 🟢 **Live NASA DONKI data**: the request succeeded.
-- 🟠 **Stored Data – Not Live**: the request failed or the player is offline.
+- **Live NASA DONKI data**: the request succeeded.
+- **Stored Data – Not Live**: the request failed or the player is offline.
 
 The fallback is a small embedded set of **real DONKI records from 4 January 2025** (a flare, a coronal mass ejection, a solar energetic particle event and a linked flare event). It is only used when the live call is unavailable, so the game stays playable and honest offline.
 
